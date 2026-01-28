@@ -1,0 +1,113 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = "file:./dev.db"
+}
+
+// نموذج المنتج
+model Product {
+  id          Int      @id @default(autoincrement())
+  name        String
+  nameEn      String?
+  description String
+  price       Float
+  dimensions  String?  // المقاسات (مثل: 20x20x6 سم)
+  color       String?  // اللون
+  category    String   // نوع المنتج (إنترلوك، بردورات، إلخ)
+  imagePath   String?
+  images      String?  // كقائمة JSON لمسارات الصور
+  isActive    Boolean  @default(true)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+// نموذج المشاريع (معرض الأعمال)
+model Project {
+  id          Int      @id @default(autoincrement())
+  title       String
+  description String?
+  beforeImage String?
+  afterImage  String?
+  imagePath   String?  // صورة المشروع الرئيسية
+  location    String?  // موقع المشروع
+  isActive    Boolean  @default(true)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+// نموذج آراء العملاء
+model Testimonial {
+  id         Int      @id @default(autoincrement())
+  clientName String
+  role       String?  // مثل: مقاول، شركة، فرد
+  feedback   String
+  rating     Int      @default(5)
+  isActive   Boolean  @default(true)
+  createdAt  DateTime @default(now())
+}
+
+// نموذج الرسائل وطلبات التواصل
+model Message {
+  id        Int      @id @default(autoincrement())
+  name      String
+  phone     String
+  email     String?
+  subject   String?
+  message   String
+  isRead    Boolean  @default(false)
+  createdAt DateTime @default(now())
+}
+
+// نموذج إعدادات الموقع
+model SiteConfig {
+  id    Int    @id @default(autoincrement())
+  key   String @unique
+  value String
+  label String? // وصف للإعداد
+}
+
+// نموذج المستخدم الإداري
+model Admin {
+  id        Int      @id @default(autoincrement())
+  username  String   @unique
+  password  String   // يجب تشفيره
+  email     String?
+  isActive  Boolean  @default(true)
+  createdAt DateTime @default(now())
+}
+
+// نموذج قسم البداية (Hero)
+model HeroSection {
+  id          Int      @id @default(autoincrement())
+  title       String
+  subtitle    String?
+  description String?
+  imagePath   String?
+  isActive    Boolean  @default(true)
+  updatedAt   DateTime @updatedAt
+}
+
+// نموذج المميزات (Features)
+model Feature {
+  id           Int      @id @default(autoincrement())
+  icon         String
+  title        String
+  description  String
+  displayOrder Int      @default(0)
+  isActive     Boolean  @default(true)
+}
+// نموذج قسم من نحن (About)
+model AboutSection {
+  id              Int      @id @default(autoincrement())
+  title           String
+  description     String
+  experienceYears Int      @default(30)
+  imagePath       String?
+  updatedAt       DateTime @updatedAt
+}

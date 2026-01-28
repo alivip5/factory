@@ -1,0 +1,97 @@
+.hero {
+    position: relative;
+    min-height: 90vh;
+    padding: 10rem 0 5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #020617 0%, #0f172a 100%);
+    overflow: hidden;
+}
+
+.overlay {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: radial-gradient(circle at center, rgba(234, 179, 8, 0.03) 0%, transparent 70%);
+}
+
+.content {
+    position: relative;
+    z-index: 10;
+    max-width: 900px;
+    margin: 0 auto;
+    text-align: center;
+}
+
+.badge {
+    display: inline-block;
+    padding: 0.5rem 1.5rem;
+    background: rgba(234, 179, 8, 0.1);
+    color: var(--color-accent);
+    border-radius: var(--radius-full);
+    font-weight: 700;
+    font-size: 0.85rem;
+    margin-bottom: 2.5rem;
+    border: 1px solid rgba(234, 179, 8, 0.2);
+    letter-spacing: 0.5px;
+}
+
+.title {
+    font-size: 4.5rem;
+    font-weight: 900;
+    color: var(--text-main);
+    /* White */
+    line-height: 1.1;
+    margin-bottom: 2rem;
+    letter-spacing: -1px;
+}
+
+.highlight {
+    color: var(--color-accent);
+    /* Gold */
+    position: relative;
+    display: inline-block;
+}
+
+.description {
+    font-size: 1.35rem;
+    color: var(--text-muted);
+    /* Gray */
+    margin-bottom: 3.5rem;
+    line-height: 1.8;
+    max-width: 80%;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.cta {
+    display: flex;
+    gap: 1.5rem;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.cta .btn {
+    min-width: 200px;
+}
+
+@media (max-width: 768px) {
+    .title {
+        font-size: 2.5rem;
+    }
+
+    .description {
+        font-size: 1.1rem;
+        max-width: 100%;
+    }
+
+    .cta {
+        flex-direction: column;
+        gap: 1rem;
+    }
+
+    .cta .btn {
+        width: 100%;
+    }
+}
